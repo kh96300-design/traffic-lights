@@ -112,27 +112,27 @@
                 <div class="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700/80 text-center min-w-[115px]">
                     <div id="live-clock" class="text-sm sm:text-base font-black text-sky-400 tracking-wider tabular-nums" dir="ltr">00:00:00</div>
                 </div>
+
+                <!-- زر فتح / قفل لوحة تحكم المدير -->
+                <button id="open-admin-btn" type="button"
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-slate-100 text-xs sm:text-sm font-black transition active:scale-95 shadow-md">
+                    <svg id="admin-btn-icon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span id="admin-btn-text">لوحة تحكم المدير</span>
+                </button>
             </div>
         </div>
     </header>
 
     <!-- المحتوى الرئيسي: التقاطع المروري + لوحة تحكم المدير -->
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+    <main id="main-layout" class="w-full mx-auto px-2 sm:px-4 py-2 sm:py-3 flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-        <!-- القسم الأيمن (7 أعمدة على الشاشات الكبيرة): محاكاة التقاطع المروري الرباعي -->
-        <section class="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-xl">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <div>
-                    <h2 class="text-sm sm:text-base font-black text-white">مراقبة التقاطع الرباعي</h2>
-                    <p class="text-[11px] text-slate-400 font-semibold">تتبدل الإشارة تلقائياً مع ثواني أصفر تحذيري قبل الإغلاق</p>
-                </div>
-                <div class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-extrabold text-amber-300 tabular-nums">
-                    الدورة الكاملة رقم: <span id="cycle-counter" class="text-white">1</span>
-                </div>
-            </div>
-
+        <!-- القسم الأيمن (يمتد لملء الشاشة عند قفل لوحة المدير، و 7 أعمدة عند فتحها) -->
+        <section id="intersection-section" class="lg:col-span-12 lg:order-1 bg-slate-900/70 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col justify-between shadow-xl transition-all duration-300 min-h-[calc(100vh-5.5rem)]">
             <!-- لوحة التقاطع المروري -->
-            <div class="relative w-full aspect-square max-w-[490px] mx-auto bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-inner flex items-center justify-center">
+            <div id="intersection-board" class="relative w-full h-full flex-1 min-h-[380px] mx-auto bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-inner flex items-center justify-center transition-all duration-300">
                 <!-- الطريق الأفقي -->
                 <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[34%] bg-slate-800/80 border-y-2 border-slate-700/80">
                     <div class="w-full h-1 top-1/2 -translate-y-1/2 absolute road-mark-h"></div>
@@ -232,8 +232,8 @@
             </div>
         </section>
 
-        <!-- القسم الأيسر (5 أعمدة على الشاشات الكبيرة): لوحة تحكم المدير والإحصائيات -->
-        <aside class="lg:col-span-5 flex flex-col gap-4">
+        <!-- القسم الأيسر (5 أعمدة على الشاشات الكبيرة): لوحة تحكم المدير والإحصائيات (مخفية افتراضياً ومحمية برمز سري) -->
+        <aside id="admin-panel" class="hidden lg:col-span-5 lg:order-2 flex flex-col gap-4">
             <!-- بطاقة إعدادات المدير -->
             <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
                 <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
@@ -248,7 +248,14 @@
                             <p class="text-[11px] text-slate-400 font-semibold">تحديد مدة الدورات الأربع المتساوية</p>
                         </div>
                     </div>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">تلقائي 24 ساعة</span>
+                    <button id="lock-panel-btn" type="button"
+                        class="inline-flex items-center gap-1.5 text-[11px] font-black px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 transition active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <span>قفل اللوحة</span>
+                    </button>
                 </div>
 
                 <!-- خيارات سريعة للمدير -->
@@ -311,6 +318,20 @@
                         إعادة ضبط
                     </button>
                 </div>
+
+                <!-- قسم تغيير الرمز السري للمدير -->
+                <div class="mt-4 pt-4 border-t border-slate-800">
+                    <label for="new-pin-input" class="block text-xs font-extrabold text-slate-300 mb-1.5">تغيير الرمز السري للمدير (يُحفظ تلقائياً):</label>
+                    <div class="flex items-center gap-2">
+                        <input id="new-pin-input" type="password" placeholder="أدخل الرمز السري الجديد"
+                            class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold text-white outline-none tracking-widest">
+                        <button id="save-pin-btn" type="button"
+                            class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-95 text-white text-xs font-black transition shadow-md whitespace-nowrap">
+                            حفظ الرمز
+                        </button>
+                    </div>
+                    <p id="pin-change-msg" class="text-[11px] font-bold mt-1.5 hidden"></p>
+                </div>
             </div>
 
             <!-- بطاقة الإحصائيات الفورية على مدار 24 ساعة -->
@@ -346,6 +367,63 @@
             </div>
         </aside>
     </main>
+
+    <!-- نافذة منبثقة (Modal) لإدخال الرمز السري للمدير -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-gradient-to-l from-slate-800 to-slate-900 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-white">دخول المدير</h3>
+                        <p class="text-[11px] text-slate-400 font-semibold">أدخل الرمز السري لفتح لوحة التحكم</p>
+                    </div>
+                </div>
+                <button id="close-modal-btn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition" aria-label="إغلاق">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="pin-form" class="p-5 space-y-4">
+                <div>
+                    <label for="pin-input" class="block text-xs font-extrabold text-slate-300 mb-2">الرمز السري:</label>
+                    <div class="relative flex items-center">
+                        <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="•••••"
+                            class="w-full bg-slate-950 border border-slate-700 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 rounded-xl pl-11 pr-4 py-3 text-center text-lg font-black text-white tracking-[0.35em] outline-none">
+                        <button id="toggle-pin-visibility" type="button"
+                            class="absolute left-3 text-slate-400 hover:text-sky-400 transition p-1"
+                            title="إظهار / إخفاء الرمز">
+                            <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="pin-error-msg" class="hidden mt-2 text-xs font-bold text-rose-400 text-center bg-rose-500/10 border border-rose-500/30 rounded-lg py-1.5 px-2">
+                        الرمز السري غير صحيح. يرجى المحاولة مرة أخرى.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <button type="submit"
+                        class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white text-sm font-black transition shadow-lg shadow-sky-950/60">
+                        دخول
+                    </button>
+                    <button id="cancel-modal-btn" type="button"
+                        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-black transition">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <script>
         (function () {
@@ -390,13 +468,83 @@
             const statPerHourEl = document.getElementById('stat-per-hour');
             const statPerDayEl = document.getElementById('stat-per-day');
 
-            // تحديث الساعة الرقمية الحية (24 ساعة)
-            function updateClock() {
-                const now = new Date();
-                const hh = String(now.getHours()).padStart(2, '0');
-                const mm = String(now.getMinutes()).padStart(2, '0');
-                const ss = String(now.getSeconds()).padStart(2, '0');
-                liveClockEl.textContent = `${hh}:${mm}:${ss}`;
+            // عناصر حماية لوحة المدير بالرمز السري
+            const PIN_STORAGE_KEY = 'traffic_admin_pin';
+            const DEFAULT_PIN = '15963';
+            let isAdminUnlocked = false;
+
+            const openAdminBtn = document.getElementById('open-admin-btn');
+            const adminBtnText = document.getElementById('admin-btn-text');
+            const intersectionSection = document.getElementById('intersection-section');
+            const adminPanel = document.getElementById('admin-panel');
+            const lockPanelBtn = document.getElementById('lock-panel-btn');
+
+            const pinModal = document.getElementById('pin-modal');
+            const pinForm = document.getElementById('pin-form');
+            const pinInput = document.getElementById('pin-input');
+            const pinErrorMsg = document.getElementById('pin-error-msg');
+            const togglePinVisibility = document.getElementById('toggle-pin-visibility');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const cancelModalBtn = document.getElementById('cancel-modal-btn');
+
+            const newPinInput = document.getElementById('new-pin-input');
+            const savePinBtn = document.getElementById('save-pin-btn');
+            const pinChangeMsg = document.getElementById('pin-change-msg');
+
+            function getSavedPin() {
+                try {
+                    return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
+                } catch (err) {
+                    return DEFAULT_PIN;
+                }
+            }
+
+            function openPinModal() {
+                pinErrorMsg.classList.add('hidden');
+                pinInput.value = '';
+                pinInput.type = 'password';
+                pinModal.classList.remove('hidden');
+                pinModal.classList.add('flex');
+                setTimeout(() => pinInput.focus(), 50);
+            }
+
+            function closePinModal() {
+                pinModal.classList.add('hidden');
+                pinModal.classList.remove('flex');
+            }
+
+            function unlockAdminPanel() {
+                isAdminUnlocked = true;
+                adminPanel.classList.remove('hidden');
+                intersectionSection.classList.remove('lg:col-span-12', 'min-h-[calc(100vh-5.5rem)]');
+                intersectionSection.classList.add('lg:col-span-7');
+                const board = document.getElementById('intersection-board');
+                if (board) {
+                    board.classList.remove('flex-1', 'h-full');
+                    board.classList.add('aspect-square', 'max-w-[490px]');
+                }
+                const mainLayout = document.getElementById('main-layout');
+                if (mainLayout) mainLayout.classList.add('max-w-7xl');
+                adminBtnText.textContent = 'قفل اللوحة';
+                closePinModal();
+                addLog('تم فتح لوحة تحكم المدير');
+            }
+
+            function lockAdminPanel() {
+                isAdminUnlocked = false;
+                adminPanel.classList.add('hidden');
+                intersectionSection.classList.remove('lg:col-span-7');
+                intersectionSection.classList.add('lg:col-span-12', 'min-h-[calc(100vh-5.5rem)]');
+                const board = document.getElementById('intersection-board');
+                if (board) {
+                    board.classList.remove('aspect-square', 'max-w-[490px]');
+                    board.classList.add('flex-1', 'h-full');
+                }
+                const mainLayout = document.getElementById('main-layout');
+                if (mainLayout) mainLayout.classList.remove('max-w-7xl');
+                adminBtnText.textContent = 'لوحة تحكم المدير';
+                pinChangeMsg.classList.add('hidden');
+                addLog('تم قفل لوحة تحكم المدير والعودة للعرض العام');
             }
 
             // إضافة سطر في سجل التبديلات
@@ -441,7 +589,9 @@
                 // تحديث المربع المركزي
                 centerDirEl.textContent = DIRECTIONS[activeDir];
                 centerCountdownEl.textContent = remaining;
-                cycleCounterEl.textContent = cycleCount;
+                if (cycleCounterEl) {
+                    cycleCounterEl.textContent = cycleCount;
+                }
 
                 if (isYellowPhase) {
                     centerDirEl.className = 'text-sm sm:text-lg font-black text-amber-400 mt-0.5 leading-tight';
@@ -587,6 +737,73 @@
                 addLog('إعادة ضبط النظام من إشارة الشمال');
                 renderSignals();
             });
+
+            // أحداث نافذة الرمز السري ولوحة المدير
+            openAdminBtn.addEventListener('click', () => {
+                if (isAdminUnlocked) {
+                    lockAdminPanel();
+                } else {
+                    openPinModal();
+                }
+            });
+
+            lockPanelBtn.addEventListener('click', lockAdminPanel);
+            closeModalBtn.addEventListener('click', closePinModal);
+            cancelModalBtn.addEventListener('click', closePinModal);
+
+            pinModal.addEventListener('click', (e) => {
+                if (e.target === pinModal) closePinModal();
+            });
+
+            togglePinVisibility.addEventListener('click', () => {
+                pinInput.type = pinInput.type === 'password' ? 'text' : 'password';
+                pinInput.focus();
+            });
+
+            pinForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const entered = pinInput.value.trim();
+                if (entered === getSavedPin()) {
+                    unlockAdminPanel();
+                } else {
+                    pinErrorMsg.classList.remove('hidden');
+                    pinInput.value = '';
+                    pinInput.focus();
+                }
+            });
+
+            savePinBtn.addEventListener('click', () => {
+                const newPin = newPinInput.value.trim();
+                if (newPin.length < 4) {
+                    pinChangeMsg.textContent = 'يجب أن يتكون الرمز السري من 4 أرقام أو أحرف على الأقل.';
+                    pinChangeMsg.className = 'text-[11px] font-bold text-rose-400 mt-1.5';
+                    pinChangeMsg.classList.remove('hidden');
+                    return;
+                }
+                try {
+                    localStorage.setItem(PIN_STORAGE_KEY, newPin);
+                    newPinInput.value = '';
+                    pinChangeMsg.textContent = 'تم تحديث وحفظ الرمز السري للمدير بنجاح.';
+                    pinChangeMsg.className = 'text-[11px] font-bold text-emerald-400 mt-1.5';
+                    pinChangeMsg.classList.remove('hidden');
+                    addLog('تم تغيير الرمز السري للمدير');
+                    setTimeout(() => pinChangeMsg.classList.add('hidden'), 3500);
+                } catch (err) {
+                    pinChangeMsg.textContent = 'تعذر حفظ الرمز السري في المتصفح.';
+                    pinChangeMsg.className = 'text-[11px] font-bold text-rose-400 mt-1.5';
+                    pinChangeMsg.classList.remove('hidden');
+                }
+            });
+
+            // تحديث الساعة الرقمية الحية بنظام 24 ساعة
+            function updateClock() {
+                if (!liveClockEl) return;
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                const ss = String(now.getSeconds()).padStart(2, '0');
+                liveClockEl.textContent = `${hh}:${mm}:${ss}`;
+            }
 
             // بدء التشغيل عند تحميل الصفحة
             updateClock();
