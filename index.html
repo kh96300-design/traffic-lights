@@ -538,10 +538,9 @@
             function renderTabs() {
                 const container = $('intersection-tabs');
                 container.innerHTML = intersections.map(item => {
-                    const active = item.id === activeId;
                     return `
                         <button type="button" data-id="${item.id}"
-                            class="inter-tab px-3 py-1 rounded-lg text-xs font-black transition ${active ? 'bg-emerald-600 text-white shadow' : 'text-slate-300 hover:bg-slate-800'}">
+                            class="inter-tab px-3 py-1 rounded-lg text-xs font-black text-slate-300 hover:bg-slate-800 transition">
                             ${item.name} <span class="opacity-75 text-[10px]">(${item.directions.length})</span>
                         </button>
                     `;
